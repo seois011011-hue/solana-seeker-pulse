@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SeekerPulse — Native Solana Seeker Token Safety & Widget App</title>
+  <style>
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#0b1120; color:#f1f5f9; }
+    .wrap { max-width:960px; margin:0 auto; padding:36px 20px; }
+    .badge { display:inline-block; background:#042f1e; color:#14f195; padding:6px 12px; border-radius:999px; font-weight:700; font-size:13px; border:1px solid #14f19555; }
+    h1 { font-size:38px; margin:14px 0 8px; }
+    .sub { color:#94a3b8; font-size:18px; line-height:1.5; }
+    .cta { display:flex; gap:12px; flex-wrap:wrap; margin:24px 0; }
+    .btn { padding:12px 20px; border-radius:10px; text-decoration:none; font-weight:700; }
+    .btn-primary { background:#14f195; color:#042f1e; }
+    .btn-sec { background:#1e293b; color:#f1f5f9; border:1px solid #334155; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:24px; }
+    .card { background:#131c31; border:1px solid #1e293b; border-radius:14px; padding:18px; }
+    .card h3 { margin:0 0 8px; color:#14f195; }
+    footer { margin-top:36px; color:#64748b; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Native Kotlin + Jetpack Compose + Seeker Connect (MWA)</span>
+    <h1>SeekerPulse</h1>
+    <p class="sub">
+      Native Android Seeker app combining <strong>Mobile Wallet Adapter (Seeker Connect)</strong>,
+      <strong>live CoinGecko / GeckoTerminal pool telemetry</strong>, <strong>Solana RPC mint/freeze/top-holder safety checks</strong>,
+      a <strong>4x2 home-screen ticker widget</strong>, and <strong>background push alerts</strong>. Zero bundled API keys.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/seois011011-hue/solana-seeker-pulse/releases/download/v1.0.0/SeekerPulse-v1.0.0-release.apk">Download Signed Release APK (v1.0.0)</a>
+      <a class="btn btn-sec" href="https://github.com/seois011011-hue/solana-seeker-pulse">View Source on GitHub</a>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Seeker Connect MWA</h3>
+        <p>Connects Fake Wallet (Devnet) or Seed Vault / Phantom (Mainnet), verifies SOL balance &amp; SGT/SKR holdings, and signs verifiable on-device safety attestations.</p>
+      </div>
+      <div class="card">
+        <h3>2. Live CoinGecko + RPC Scan</h3>
+        <p>Queries live CoinGecko spot prices &amp; GeckoTerminal DEX pools alongside Solana Mainnet <code>getAccountInfo</code> &amp; <code>getTokenLargestAccounts</code>.</p>
+      </div>
+      <div class="card">
+        <h3>3. Home Widget &amp; Alerts</h3>
+        <p>Native Android AppWidget displaying live SOL/JUP/BONK quotes plus 15-minute JobScheduler threshold alerts deep-linking straight to any token mint.</p>
+      </div>
+    </div>
+    <footer>Data by CoinGecko API • Scaffolded from solana-mobile/templates/mobile/kotlin-compose-minimal • Built for Superteam x CoinGecko Long Tail Hackathon (Seeker Mobile Apps track).</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+publisher:
+  name: SeekerPulse
+  website: https://seois011011-hue.github.io/solana-seeker-pulse/
+  email: cathleenracz@gmail.com
+app:
+  name: SeekerPulse
+  android_package: io.seekerpulse.app
+  license_url: https://github.com/seois011011-hue/solana-seeker-pulse/blob/main/LICENSE
+  copyright_url: https://github.com/seois011011-hue/solana-seeker-pulse/blob/main/LICENSE
+  privacy_policy_url: https://seois011011-hue.github.io/solana-seeker-pulse/
+  website: https://seois011011-hue.github.io/solana-seeker-pulse/
+  urls:
+    license_url: https://github.com/seois011011-hue/solana-seeker-pulse/blob/main/LICENSE
+    copyright_url: https://github.com/seois011011-hue/solana-seeker-pulse/blob/main/LICENSE
+    privacy_policy_url: https://seois011011-hue.github.io/solana-seeker-pulse/
+release:
+  catalog:
+    en-US:
+      name: SeekerPulse
+      short_description: Native Seeker MWA token safety scanner, live CoinGecko widget & push alerts
+      long_description: |
+        SeekerPulse combines native Mobile Wallet Adapter (Seeker Connect), live CoinGecko & GeckoTerminal pool telemetry, and Solana Mainnet RPC mint/freeze/top-holder inspection directly on Android. Features a 4x2 home-screen ticker widget, 15-minute JobScheduler push alerts with deep links, SGT/SKR wallet detection, and cryptographic safety attestations. Data by CoinGecko API.
+      new_in_version: Initial v1.0.0 release for Solana Seeker dApp Store and Long Tail Hackathon.
+      saga_features: Mobile Wallet Adapter (Seeker Connect), Android AppWidget, JobScheduler Notifications
+solana_mobile_dapp_publisher_portal:
+  testing_instructions: Connect using Fake Wallet (Devnet) or Seed Vault / Phantom (Mainnet), pick any preset token or paste a Solana mint to inspect CoinGecko liquidity + RPC authorities, sign a safety attestation, and tap Trigger Live Alert Notification Now on the Alerts tab.
