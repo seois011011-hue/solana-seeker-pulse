@@ -1,0 +1,81 @@
+name: Build Signed SeekerPulse APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install Android SDK 37 platforms & build-tools
+        run: |
+          SDK_MANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "${SDK_MANAGER}" --licenses >/dev/null 2>&1 || true
+          "${SDK_MANAGER}" "platforms;android-37" "build-tools;37.0.0"
+
+      - name: Generate CI signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore /tmp/seekerpulse-release.keystore \
+            -alias seekerpulse \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 3650 \
+            -storepass seekerpulse2026 \
+            -keypass seekerpulse2026 \
+            -dname "CN=SeekerPulse, OU=Mobile, O=SeekerPulse, L=Solana, ST=Web3, C=US"
+
+      - name: Run unit tests & build signed release APK
+        env:
+          ANDROID_KEYSTORE_PATH: /tmp/seekerpulse-release.keystore
+          ANDROID_KEYSTORE_PASSWORD: seekerpulse2026
+          ANDROID_KEY_ALIAS: seekerpulse
+          ANDROID_KEY_PASSWORD: seekerpulse2026
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleRelease --stacktrace
+
+      - name: Verify built APK badging & prepare artifact
+        run: |
+          APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          echo "Built APK: $APK_PATH"
+          cp "$APK_PATH" SeekerPulse-v1.0.0-release.apk
+          AAPT2=$(find "${ANDROID_HOME}/build-tools" -name aapt2 | sort -V | tail -n 1)
+          if [ -n "$AAPT2" ]; then
+            "$AAPT2" dump badging SeekerPulse-v1.0.0-release.apk | head -n 15
+          fi
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SeekerPulse-v1.0.0-release.apk
+          path: SeekerPulse-v1.0.0-release.apk
+
+      - name: Publish APK to v1.0.0 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 SeekerPulse-v1.0.0-release.apk --clobber
+          else
+            gh release create v1.0.0 SeekerPulse-v1.0.0-release.apk \
+              --title "SeekerPulse v1.0.0 (Signed Android Release APK)" \
+              --notes "Native Android Kotlin + Jetpack Compose + Seeker Connect (MWA) token safety scanner, home-screen ticker widget, and CoinGecko live alert app. Zero bundled API keys."
+          fi
