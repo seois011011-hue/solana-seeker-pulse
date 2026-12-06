@@ -121,7 +121,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         inspectToken(_uiState.value.queryMint)
     }
 
-    private fun activeClient(): SeekerConnect =
+    private fun activeClient() =
         if (_uiState.value.cluster == "solana:mainnet") mainnetClient else devnetClient
 
     private fun onAuthorizationChanged(address: String?) {
