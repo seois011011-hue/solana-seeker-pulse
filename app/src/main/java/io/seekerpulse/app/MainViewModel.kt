@@ -63,6 +63,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val appContext = application.applicationContext
     private val cache = SharedPreferencesAuthorizationCache(application)
+    private var devnetAddress: String? = null
+    private var mainnetAddress: String? = null
 
     private val devnetClient = SeekerConnect(
         SeekerConnectConfig(
@@ -94,14 +96,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         devnetClient.authorization.onEach { auth ->
+            val addr = auth?.accounts?.firstOrNull()?.address
+            devnetAddress = addr
             if (_uiState.value.cluster == "solana:devnet") {
-                onAuthorizationChanged(auth?.accounts?.firstOrNull()?.address)
+                onAuthorizationChanged(addr)
             }
         }.launchIn(viewModelScope)
 
         mainnetClient.authorization.onEach { auth ->
+            val addr = auth?.accounts?.firstOrNull()?.address
+            mainnetAddress = addr
             if (_uiState.value.cluster == "solana:mainnet") {
-                onAuthorizationChanged(auth?.accounts?.firstOrNull()?.address)
+                onAuthorizationChanged(addr)
             }
         }.launchIn(viewModelScope)
 
@@ -132,7 +138,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setCluster(cluster: String) {
         if (cluster == _uiState.value.cluster) return
         _uiState.update { it.copy(cluster = cluster, walletAddress = null, walletSummary = null, walletMessage = "Switched MWA cluster to $cluster") }
-        val addr = activeClient().authorization.value?.accounts?.firstOrNull()?.address
+        val addr = if (cluster == "solana:mainnet") mainnetAddress else devnetAddress
         if (!addr.isNullOrBlank()) {
             onAuthorizationChanged(addr)
         }
