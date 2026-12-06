@@ -5,6 +5,7 @@
 Scaffolded directly from Solana Mobile's official template (`solana-mobile/templates/mobile/kotlin-compose-minimal` at `44efac78`) starting **December 7, 2026** for the **Superteam x CoinGecko: Long Tail Hackathon** (**Seeker Mobile Apps** track).
 
 - **Signed Release APK (Sideload-Ready):** [`SeekerPulse-v1.0.0-release.apk`](https://github.com/seois011011-hue/solana-seeker-pulse/releases/download/v1.0.0/SeekerPulse-v1.0.0-release.apk)
+- **HD Walkthrough Video (1080p):** https://youtu.be/YRHhuf7wei8 (source: [`demo/seekerpulse-demo.mp4`](./demo/seekerpulse-demo.mp4))
 - **Companion Site & Digital Asset Links:** https://seois011011-hue.github.io/solana-seeker-pulse/
 - **dApp Store Publishing Manifest:** [`dapp-store/config.yaml`](./dapp-store/config.yaml)
 
